@@ -1,0 +1,17 @@
+<div class="min-h-screen bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <button (click)="logout()" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition">
+                Logout
+            </button>
+        </header>
+        
+        <main class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-4">Welcome back!</h2>
+            @if (authService.isAuthenticated()) {
+                <p class="text-gray-600">You are successfully logged in.</p>
+            }
+        </main>
+    </div>
+</div>
