@@ -1,0 +1,53 @@
+name: Integration Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Angular app dependencies
+        run: npm ci
+
+      - name: Build Angular app
+        run: npm run build
+
+      - name: Install integration test dependencies
+        working-directory: test-app-integration-tests
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: test-app-integration-tests
+        run: npx playwright install --with-deps
+
+      - name: Start Angular app
+        run: npm run start &
+        env:
+          CI: true
+
+      - name: Wait for app to be ready
+        run: npx wait-on http://localhost:4200 --timeout 60000
+
+      - name: Run integration tests
+        working-directory: test-app-integration-tests
+        run: npx playwright test
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: test-app-integration-tests/test-results/
+          retention-days: 30
