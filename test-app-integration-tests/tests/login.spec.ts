@@ -25,7 +25,7 @@ test.describe('Login Page', () => {
 
     // Since we don't have a real backend, we are testing the UI behavior.
     // Ideally we would mock the network request if we wanted to test success/failure response handling specifically,
-    // but for now we'll check if inputs can be typed into.
+    // but for now we'll check if inputs can be typed into
     test('should allow entering credentials', async ({ page }) => {
         await page.fill('#email', 'test@example.com');
         await page.fill('#password', 'password123');
