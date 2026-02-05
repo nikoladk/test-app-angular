@@ -8,7 +8,7 @@ test.describe('Login Page', () => {
     test('should display login form', async ({ page }) => {
         await expect(page.locator('h2')).toContainText('Sign in to your account');
         await expect(page.locator('#email')).toBeVisible();
-        await expect(page.locator('#password')).toBeVisible();
+        await expect(page.locator('#password2')).toBeVisible(); // Updated locator
         await expect(page.locator('button[type="submit"]')).toBeVisible();
     });
 
@@ -16,8 +16,8 @@ test.describe('Login Page', () => {
         // Touch fields to trigger validation
         await page.locator('#email').focus();
         await page.locator('#email').blur();
-        await page.locator('#password').focus();
-        await page.locator('#password').blur();
+        await page.locator('#password2').focus(); // Updated locator
+        await page.locator('#password2').blur(); // Updated locator
 
         await expect(page.locator('text=Email is required')).toBeVisible();
         await expect(page.locator('text=Password is required')).toBeVisible();
@@ -28,10 +28,10 @@ test.describe('Login Page', () => {
     // but for now we'll check if inputs can be typed into.
     test('should allow entering credentials', async ({ page }) => {
         await page.fill('#email', 'test@example.com');
-        await page.fill('#password', 'password123');
+        await page.fill('#password2', 'password123'); // Updated locator
 
         await expect(page.locator('#email')).toHaveValue('test@example.com');
-        await expect(page.locator('#password')).toHaveValue('password123');
+        await expect(page.locator('#password2')).toHaveValue('password123'); // Updated locator
     });
 
     test('should navigate to register page', async ({ page }) => {
